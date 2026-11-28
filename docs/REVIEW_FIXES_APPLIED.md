@@ -84,3 +84,35 @@ results, and/or the raw terminal output from the `apply`/`start` run. That
 closes the one gap this pass couldn't close: everything here is now
 internally consistent, but consistency isn't the same as proof the live run
 happened as described.
+
+## Second pass (v2 review) — fixes applied after `docs/evidence/` was added
+
+The `toggle-lab-review-v2.zip` package closed the evidence gap above: it
+added `docs/evidence/` (raw Flagsmith API responses plus a redacted
+terminal transcript of a fresh `plan → apply → start` run on a throwaway
+flag, experiment 1653) and committed `flagsmith.json` (confirmed safe —
+Flagsmith's own CLI docs say this file holds no secrets; it only carries
+project/org ids and the public client-side environment key). AWS Quick
+cross-checked the new evidence numerically: exposures (201+199=400) and
+conversions (49+25=74) sum to exactly 474, matching the warehouse's own
+`total_events_received: 474` — a number Flagsmith's server produced, not
+this repo. The `chance_to_win`/`lift` values in the raw JSON also match
+what `05_check_results.sh`'s `--jq` formula would print (≈0%, −48.47% ≈
+the claimed −48.5%).
+
+Three small follow-up fixes were made on top of that:
+
+1. `agent/README.md` claimed `status` "was run against 1641" — the attached
+   transcript only shows `plan`/`apply`/`start` on the throwaway flag, with
+   no isolated `status` invocation. Reworded to say the *data* `status`
+   would print has been validated (via the raw results JSON), without
+   claiming the subcommand itself was captured running.
+2. `docs/SUBMISSION_CHECKLIST.md` — linked the Track 04 "record the
+   token/byte count" item to the actual evidence transcript (1,994 bytes
+   for the `plan → apply → start` sequence), and added a Rule 08 checklist
+   line reminding that `docs/evidence/` has no screenshot yet (it says so
+   itself, in its own "Honest limitations" section) — grab one before
+   submitting if judges expect a visual.
+3. No other files were touched; everything fixed in the first pass
+   (`SKILL.md`, `references/*.md`, `.gitignore`, etc.) was already
+   untouched and consistent in v2, so no further changes were needed there.

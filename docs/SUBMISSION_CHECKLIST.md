@@ -22,6 +22,10 @@ missed.
       - [ ] a README section on how Flagsmith was used (it has one)
       - [ ] a short demo video of the **working** project (record this —
             see `docs/DEMO_SCRIPT.md`)
+      - [ ] a screenshot of the experiment's results page in the Flagsmith
+            dashboard — `docs/evidence/` has the raw JSON but explicitly
+            has NO screenshot (see its "Honest limitations" section); grab
+            one before submitting if judges expect a visual.
 - [ ] **Rule 10** — Team has agreed on IP ownership (not something this
       repo can do for you).
 - [ ] **Rule 11** — Nothing here conflicts with the Code of Conduct.
@@ -62,5 +66,10 @@ missed.
       create-metric-and-experiment and check-results all run against a real
       Flagsmith Cloud project (see HANDOFF_FOR_LOCAL_AGENT.md for the CLI-v2
       fixes this required).
-- [ ] Record the actual token/byte count from a real run (see the same
-      token-budget.md) and put it in the submission.
+- [x] Recorded the byte count from a real run:
+      `docs/evidence/agent_end_to_end_transcript.raw.txt` (the raw
+      `plan → apply → start` transcript, credentials redacted) is 1,994
+      bytes for the whole three-command sequence. If your coding agent
+      reports an actual token count (e.g. Claude Code's `/cost`), prefer
+      that number in the submission and cite it instead — see
+      `skills/flagsmith-ship-and-prove/references/token-budget.md`.

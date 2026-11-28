@@ -73,7 +73,12 @@ been run and pass. Per the repo-root `README.md` and
 against a live Flagsmith Cloud project: experiment **1641** on
 `signup_form_variant` (left running so its results stay visible), and a fresh
 `plan → apply → start` run on a throwaway flag that created and started
-experiment **1653**. `status` was run against 1641. `rollout` was not run
+experiment **1653**. `docs/evidence/experiment_1641_results.json` holds the
+same shape `status` reads and prints, but the attached transcript only
+covers `plan`/`apply`/`start` on the throwaway flag — it doesn't show a
+`status` invocation in isolation, so treat that specific subcommand as
+"the data it would print has been validated", not "it was run and
+captured on camera". `rollout` was not run at all
 (the flag is locked while an experiment is running — see
 `HANDOFF_FOR_LOCAL_AGENT.md` section 0).
 

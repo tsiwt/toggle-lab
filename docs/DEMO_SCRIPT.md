@@ -1,8 +1,24 @@
 # Demo video script (~2–3 minutes)
 
+**Official guidance, not just this repo's opinion**: WeMakeDevs' own "How to
+Win Toggle Wars" post says two or three minutes is plenty — fifteen seconds
+on the problem, most of the time on the thing working, and a clear look at
+the Flagsmith side. It's a quarter of the scorecard and the only part most
+judges watch all the way through. Neither the rules nor that post require
+you to appear on camera — a screen recording with narration (your voice, or
+even just on-screen captions) satisfies "a short demo video of the working
+project." It also warns not to record it in the last hour before the
+deadline — it shows.
+
 Record your screen (and optionally your face/voice) with any recorder —
 OBS, QuickTime, Loom. Read this as a guide, not a script to read verbatim;
 say it in your own words.
+
+**Want this automated instead of clicking through by hand?** See
+`../demo-recorder/` — it drives the browser beats for you with Playwright
+(fully automatic, including picking the right variant every time) and
+paces/narrates/logs the terminal beats for you to screen-record yourself.
+It maps onto the same five scenes below.
 
 ## Scene 1 — The problem (15–20s)
 
