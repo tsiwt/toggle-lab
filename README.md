@@ -24,6 +24,12 @@ Bayesian result from Flagsmith: `long_form` has a **≈0% chance to win** (lift 
 95% CI [−71.2%, −25.7%]), so the control `short_form` is the clear winner — consistent with
 the hypothesis that a shorter form converts better. (Simulated traffic, as the rules allow.)
 
+**Evidence, not just prose:** the raw API responses behind these numbers — the experiment
+state, the Bayesian results, the flag, and Flagsmith's own server-side event counter
+(`total_events_received`) — are in [`docs/evidence/`](docs/evidence/), together with a
+redacted terminal transcript of a fresh `plan → apply → start` run. See
+[`docs/evidence/README.md`](docs/evidence/README.md) for what each file proves.
+
 ## Tracks entered
 
 - **Track 01 — Test Something Real**: [`app/`](app) is **SignupLab**, a tiny signup page that A/B

@@ -68,7 +68,15 @@ pytest
 `tests/test_payloads.py` covers every pure payload-building function
 (`build_metric_payload`, `build_experiment_payload`, `build_rollout_payload`,
 `even_split`) with no network and no Flagsmith account required. These have
-been run and pass. The subcommands that call `requests` or shell out to the
-`flagsmith` CLI (`apply`, `start`, `status`, `rollout`) have **not** been run
-against a live project — see the repo-root `docs/HANDOFF_FOR_LOCAL_AGENT.md`
-for the exact smoke-test steps before you rely on them for the submission.
+been run and pass. Per the repo-root `README.md` and
+`docs/HANDOFF_FOR_LOCAL_AGENT.md`, `apply` and `start` have since been run
+against a live Flagsmith Cloud project: experiment **1641** on
+`signup_form_variant` (left running so its results stay visible), and a fresh
+`plan → apply → start` run on a throwaway flag that created and started
+experiment **1653**. `status` was run against 1641. `rollout` was not run
+(the flag is locked while an experiment is running — see
+`HANDOFF_FOR_LOCAL_AGENT.md` section 0).
+
+**Raw evidence for those runs is in [`../docs/evidence/`](../docs/evidence/)**:
+the terminal transcript (`agent_end_to_end_transcript.raw.txt`, credentials
+redacted) and the raw API responses for experiment 1641 and its results.

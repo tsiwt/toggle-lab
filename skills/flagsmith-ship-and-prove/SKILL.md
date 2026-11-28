@@ -43,7 +43,7 @@ winner out to everyone" from Track 04 of the Toggle Wars hackathon.
 4. Check the environment has a connected warehouse — experiments can't run
    without one:
    ```
-   flagsmith api "environments/<environment key>/warehouse-connections/" --json
+   flagsmith api "api/v1/environments/<environment key>/warehouse-connections/" --json
    ```
    If the list is empty, stop and tell the user to connect one (Flagsmith
    Cloud: a managed warehouse from the dashboard; self-hosted: the

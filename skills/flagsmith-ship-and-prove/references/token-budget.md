@@ -14,7 +14,7 @@ built around two habits:
 
    # ~40 bytes — exactly what Step 2 needs
    flagsmith feature get signup_form_variant --json \
-     --jq '{id: .id, variants: [.multivariate_options[] | {key, id}]}'
+     --jq '{id: .id, variants: [.variants[] | {key, id}]}'
    ```
 
 2. **Scripts print one summary line, not raw payloads**, for anything that

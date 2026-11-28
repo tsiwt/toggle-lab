@@ -1,0 +1,47 @@
+### Evidence: Python agent end-to-end against live Flagsmith Cloud
+### Captured: 2026-11-28T19:02:40.8932376+08:00
+### Commands: plan -> apply -> start -> status (throwaway flag 'evidence_demo_flag')
+
+>>> $ python agent/flagsmith_experiment_agent.py plan --flag evidence_demo_flag ...
+Plan written to .flagsmith-experiment-plan.json:
+
+{
+  "flag": "evidence_demo_flag",
+  "control_value": "ctrl",
+  "variants": [
+    {
+      "key": "varA",
+      "value": "varA"
+    }
+  ],
+  "metric_name": "Evidence demo metric",
+  "event_name": "evidence_demo_event",
+  "hypothesis": "Evidence run: proving the agent creates a real experiment.",
+  "environment_key": "<DEV_ENV_KEY_REDACTED>",
+  "rollout_percentage": 100,
+  "control_reserve": 50
+}
+
+Nothing has been created yet. Review the plan above, then run:
+    python flagsmith_experiment_agent.py apply
+(add --yes to skip the interactive confirmation once you trust the plan).
+
+>>> $ python agent/flagsmith_experiment_agent.py apply --yes
+About to create, against your Flagsmith project:
+  Flag               evidence_demo_flag (control value: 'ctrl')
+  Variant            varA -> 'varA'
+  Metric             Evidence demo metric (event: evidence_demo_event)
+  Hypothesis         Evidence run: proving the agent creates a real experiment.
+  Environment        <DEV_ENV_KEY_REDACTED>
+Create these in Flagsmith now? [auto-confirmed with --yes]
+
+Created experiment 1653. It is NOT running yet.
+Start it with:
+    python flagsmith_experiment_agent.py start --environment-key <DEV_ENV_KEY_REDACTED> --experiment-id 1653
+
+>>> $ python agent/flagsmith_experiment_agent.py start --experiment-id 1653 --yes
+Start experiment 1653? This locks the flag and turns the rollout on. [auto-confirmed with --yes]
+Experiment started.
+
+>>> $ flagsmith api api/v1/.../experiments/1653/ --json --jq '{id,status,started_at}'
+{"feature":"evidence_demo_flag","id":1653,"started_at":"2026-11-28T11:03:31.626183Z","status":"running"}

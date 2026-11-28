@@ -42,6 +42,20 @@ dashboard. The rollout code path is written and its `__future__` endpoint is
 confirmed reachable, but it was not executed (the experiment is intentionally
 left running so the results are visible in the dashboard for the demo).
 
+**Whose Flagsmith project is this?** The live run above used a Flagsmith
+Cloud account and project set up during that session — its credentials are
+**not** included in this repo (by design: never commit an API key). If
+you're continuing from here, you need your own project either way (see
+step 1 below) — you cannot reuse experiment 1641 directly, only reproduce
+an equivalent one. Before recording the demo video, confirm you can open
+*your own* experiment in *your own* dashboard.
+
+> Note on `flagsmith.json`: it is committed on purpose (Flagsmith's CLI docs
+> say it holds no secrets and is safe/useful to share). It only contains the
+> project/org ids and the **client-side** environment key — which is public
+> by design. It still points at *this* run's project, so if you clone the
+> repo and use your own project, re-run `flagsmith init` to rebind it.
+
 ### Fixes made during the live run (already committed)
 
 - CLI v2 requires the `api/v1/` prefix in `flagsmith api` paths; the skill
@@ -61,8 +75,10 @@ Pick ONE:
 **Option A — Flagsmith Cloud (fastest, recommended given the time left).**
 Sign up free at https://app.flagsmith.com, create a project, and use its
 Development environment. Grab:
-- The environment's **client-side environment key** (Environment Settings →
-  SDK Keys) → goes in `app/.env` as `FLAGSMITH_ENVIRONMENT_KEY`.
+- The environment's **server-side environment key** (`ser.xxx`, under
+  Environment Settings → SDK Keys) → goes in `app/.env` as
+  `FLAGSMITH_ENVIRONMENT_KEY`. The app uses `@flagsmith/nodejs`, a
+  server-side SDK — the client-side key will not evaluate flags for it.
 - A **Master API Key** for the organisation (Organisation Settings → API
   Keys → create one) → used as `FLAGSMITH_API_KEY` by `agent/` and by the
   CLI's static-credentials mode.
@@ -105,7 +121,7 @@ commands, in an empty directory:
 >    events URL (http://localhost:8000/api/), and how to stop
 >    (`docker compose down`) or wipe (`docker compose down -v`) it.
 
-Either way, write down: the environment's client-side key, a Master API
+Either way, write down: the environment's server-side key (`ser.xxx`), a Master API
 Key, and (self-hosted only) the API base URL.
 
 ## 2. Wire up and smoke-test the app
@@ -161,8 +177,11 @@ python flagsmith_experiment_agent.py start --environment-key <environment-key> -
 
 You can honestly do both (one after the other, on two different flags, e.g.
 `signup_form_variant` and `signup_form_variant_v2`) if you want the demo
-video to show both tools working — just don't run both on the same flag
-name at the same time.
+video to show both tools working. **Use two different flag names if you do
+both** — this repo's live run only exercised one path against
+`signup_form_variant`; running the other path against the same flag name
+while that flag/experiment already exists will conflict (the flag already
+has variants and may already have a running experiment on it).
 
 **If anything in either path errors**, that's expected the first time — the
 network-calling code paths were written against the docs but never run

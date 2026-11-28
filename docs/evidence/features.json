@@ -1,0 +1,17 @@
+[
+  {
+    "id": 308023,
+    "name": "signup_form_variant",
+    "type": "multivariate",
+    "default_value": "short_form",
+    "enabled": true,
+    "variants": [
+      {
+        "id": 38565,
+        "value": "long_form",
+        "weight": 0,
+        "key": "long_form"
+      }
+    ]
+  }
+]
