@@ -7,7 +7,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "node server.js",
-    "test": "node --test test/"
+    "test": "node --test"
   },
   "dependencies": {
     "@flagsmith/nodejs": "^9.1.0",
