@@ -181,7 +181,7 @@ def confirm(prompt: str, auto_yes: bool) -> bool:
 def run_cli(*args, check=True):
     """Run the Flagsmith CLI and return (returncode, stdout, stderr)."""
     cmd = ["flagsmith", *args]
-    result = subprocess.run(cmd, capture_output=True, text=True)
+    result = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if check and result.returncode != 0:
         raise RuntimeError(
             f"`{' '.join(cmd)}` failed (exit {result.returncode}):\n{result.stderr or result.stdout}"
@@ -289,7 +289,7 @@ def cmd_apply(args):
     _, feature_json, _ = run_cli("feature", "get", plan.flag, "--json")
     feature = json.loads(feature_json)
     feature_id = feature["id"]
-    variant_ids_by_key = {opt["key"]: opt["id"] for opt in feature.get("multivariate_options", [])}
+    variant_ids_by_key = {opt["key"]: opt["id"] for opt in feature.get("variants", [])}
 
     # 2. Metric, via the Management API.
     metric_payload = build_metric_payload(plan.metric_name, plan.event_name)
