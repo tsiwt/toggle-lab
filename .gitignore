@@ -1,0 +1,11 @@
+node_modules/
+.env
+*.env
+!.env.example
+__pycache__/
+*.pyc
+.pytest_cache/
+.flagsmith-experiment-plan.json
+flagsmith.env
+.DS_Store
+*.log

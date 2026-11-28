@@ -1,0 +1,20 @@
+{
+  "name": "signuplab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Track 01 demo for Toggle Wars: a 3-field vs 6-field signup form A/B test on Flagsmith Experimentation.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "test": "node --test test/"
+  },
+  "dependencies": {
+    "@flagsmith/nodejs": "^9.1.0",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
