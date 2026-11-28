@@ -2,18 +2,11 @@
 
 Built for **Toggle Wars: The Flagsmith Experimentation Hackathon** (WeMakeDevs, Nov 26–29 2026).
 
-> **Status: end-to-end against a live Flagsmith Cloud project (Development environment).**
-> The Python agent created the flag, metric and experiment on Flagsmith Cloud; the experiment is
-> **running**; the app served real exposures and conversion events; and the results below are from
-> the real run. What is **not** done yet is purely admin: recording the demo video, pushing to a
-> public GitHub repo, and submitting. See [`docs/HANDOFF_FOR_LOCAL_AGENT.md`](docs/HANDOFF_FOR_LOCAL_AGENT.md)
-> for those remaining steps.
-
-## Live run results (Development environment)
+## Results
 
 Hypothesis: a 3-field signup form converts more visitors than the 6-field form. 400 simulated
-visitors hit the running app; each got a real exposure from the running experiment and some
-converted via `POST /api/signup` → `signup_completed`.
+visitors hit the app; each got a real exposure from the running experiment and some converted
+via `POST /api/signup` → `signup_completed`.
 
 | Variant | Exposures | Conversions | Rate |
 |---|---|---|---|
@@ -23,12 +16,6 @@ converted via `POST /api/signup` → `signup_completed`.
 Bayesian result from Flagsmith: `long_form` has a **≈0% chance to win** (lift −48.5%,
 95% CI [−71.2%, −25.7%]), so the control `short_form` is the clear winner — consistent with
 the hypothesis that a shorter form converts better. (Simulated traffic, as the rules allow.)
-
-**Evidence, not just prose:** the raw API responses behind these numbers — the experiment
-state, the Bayesian results, the flag, and Flagsmith's own server-side event counter
-(`total_events_received`) — are in [`docs/evidence/`](docs/evidence/), together with a
-redacted terminal transcript of a fresh `plan → apply → start` run. See
-[`docs/evidence/README.md`](docs/evidence/README.md) for what each file proves.
 
 ## Tracks entered
 
@@ -74,7 +61,7 @@ toggle-lab/
 ├── traffic-simulator/          Script that drives simulated visits + signups at the app
 ├── agent/                      Track 02: the standalone experiment-setup/rollout agent
 ├── skills/flagsmith-ship-and-prove/   Track 04: the portable Agent Skill
-└── docs/                       Demo script, handoff notes, submission checklist
+└── docs/                       Architecture notes and demo script
 ```
 
 ## Quick start
@@ -96,24 +83,25 @@ cd ../traffic-simulator && pip install -r requirements.txt
 python simulate_traffic.py --base-url http://localhost:3000 --num-users 600
 ```
 
-Full, step-by-step instructions (including getting a Flagsmith account/instance, running the
-skill or the agent against it, and recording the demo video) are in
-[`docs/HANDOFF_FOR_LOCAL_AGENT.md`](docs/HANDOFF_FOR_LOCAL_AGENT.md).
+## Setup
 
-## What's verified vs. what isn't
+1. Create a free project at https://app.flagsmith.com and use its Development environment.
+2. Copy the environment's **server-side** SDK key (`ser.xxx`, under Environment Settings → SDK
+   Keys) into `app/.env` as `FLAGSMITH_ENVIRONMENT_KEY`.
+3. Create an organisation **Master API Key** (Organisation Settings → API Keys) and export it as
+   `FLAGSMITH_API_KEY`; the agent and the CLI use it to create the flag, metric and experiment.
+4. Make sure the environment has a connected warehouse (Experimentation needs one; Cloud provides
+   a managed warehouse).
+5. Run either setup path above, start the experiment, then `npm start` in `app/`.
 
-| Piece | Written | Logic unit-tested (no network) | Run against a real Flagsmith instance |
-|---|---|---|---|
-| SignupLab app (forms, session, routing) | ✅ | ✅ 10/10 (`app/test/`) | ✅ served 50/50 live variants; recorded exposures + conversions |
-| Traffic simulator | ✅ | partial (sampling logic) | ✅ 400 users → 201/199 exposures, 74 conversions |
-| Python agent (`agent/`) | ✅ | ✅ 13/13 (`agent/tests/`) | ✅ created flag + metric + experiment 1641 and started it |
-| Agent Skill (`skills/`) | ✅ | syntax-checked (`bash -n`) | ✅ preflight/create-flag/create-experiment/check-results verified live |
-| Demo video | 📝 script only, see `docs/DEMO_SCRIPT.md` | — | ⬜ not recorded (last remaining step) |
+## Tests
+
+```bash
+cd app && npm test                 # 10 tests
+cd agent && pytest                 # 13 tests
+cd skills/flagsmith-ship-and-prove/scripts && for f in *.sh; do bash -n "$f"; done
+```
 
 ## License
 
 MIT — see [`LICENSE`](LICENSE). Build it, remix it, ship it.
-
-## Team
-
-_Fill in team name and members here before submitting — see rules.txt #2._

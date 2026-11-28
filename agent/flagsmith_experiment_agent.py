@@ -35,7 +35,7 @@ Credentials:
                          organisation (the same kind of key the Flagsmith
                          CLI's static-credentials mode uses). Create one at
                          Organisation Settings > API Keys, or see
-                         docs/HANDOFF_FOR_LOCAL_AGENT.md for the local/Docker
+                         the repo-root README Setup section for the local/Docker
                          equivalent.
     FLAGSMITH_API_URL   Base Management API URL, default
                          https://api.flagsmith.com/api/v1/
@@ -46,7 +46,7 @@ its pure payload-building logic unit-tested (see tests/test_payloads.py),
 but every function that actually calls `requests` or shells out to the
 `flagsmith` CLI has not been run against a real Flagsmith project. Smoke-test
 each subcommand once by hand before relying on it for the real submission —
-see docs/HANDOFF_FOR_LOCAL_AGENT.md.
+see the repo-root README Setup section.
 """
 import argparse
 import json
@@ -199,7 +199,7 @@ def management_api_request(method, path, json_body=None):
     if not api_key:
         raise RuntimeError(
             "FLAGSMITH_API_KEY is not set. It must be a Master API Key for your organisation — "
-            "see docs/HANDOFF_FOR_LOCAL_AGENT.md."
+            "see the repo-root README Setup section."
         )
     base = os.environ.get("FLAGSMITH_API_URL", DEFAULT_API_URL).rstrip("/")
     url = f"{base}/{path.lstrip('/')}"

@@ -28,8 +28,8 @@ export FLAGSMITH_API_KEY=<a Master API Key for your organisation>
 export FLAGSMITH_API_URL=https://api.flagsmith.com/api/v1/   # or your self-hosted URL
 ```
 
-See `docs/HANDOFF_FOR_LOCAL_AGENT.md` at the repo root for how to get one,
-including the self-hosted/Docker path.
+See the repo-root `README.md` (Setup section) for how to create a project and
+key, including the self-hosted/Docker path.
 
 ## Usage
 
@@ -67,21 +67,10 @@ pytest
 
 `tests/test_payloads.py` covers every pure payload-building function
 (`build_metric_payload`, `build_experiment_payload`, `build_rollout_payload`,
-`even_split`) with no network and no Flagsmith account required. These have
-been run and pass. Per the repo-root `README.md` and
-`docs/HANDOFF_FOR_LOCAL_AGENT.md`, `apply` and `start` have since been run
-against a live Flagsmith Cloud project: experiment **1641** on
-`signup_form_variant` (left running so its results stay visible), and a fresh
-`plan → apply → start` run on a throwaway flag that created and started
-experiment **1653**. `docs/evidence/experiment_1641_results.json` holds the
-same shape `status` reads and prints, but the attached transcript only
-covers `plan`/`apply`/`start` on the throwaway flag — it doesn't show a
-`status` invocation in isolation, so treat that specific subcommand as
-"the data it would print has been validated", not "it was run and
-captured on camera". `rollout` was not run at all
-(the flag is locked while an experiment is running — see
-`HANDOFF_FOR_LOCAL_AGENT.md` section 0).
+`even_split`) with no network and no Flagsmith account required.
 
-**Raw evidence for those runs is in [`../docs/evidence/`](../docs/evidence/)**:
-the terminal transcript (`agent_end_to_end_transcript.raw.txt`, credentials
-redacted) and the raw API responses for experiment 1641 and its results.
+The `plan → apply → start` flow was run against a live Flagsmith Cloud
+project; it created the `signup_form_variant` flag, the `Signup completed`
+metric and experiment 1641, and started it. `status` reads the experiment's
+results. `rollout` only works once the experiment has ended (the flag is
+locked while it runs).

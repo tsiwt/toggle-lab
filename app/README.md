@@ -44,9 +44,7 @@ app/
 └── test/                   node:test files — run with `npm test`
 ```
 
-## What's not done yet
+## Notes
 
-- Never run against a live Flagsmith environment (no credentials available
-  while this was written) — see the repo-root `docs/HANDOFF_FOR_LOCAL_AGENT.md`.
 - No persistence: signups are only logged to stdout. Fine for a 4-day
   hackathon experiment; swap in a real datastore if you keep building this.

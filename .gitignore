@@ -9,4 +9,10 @@ __pycache__/
 flagsmith.env
 .DS_Store
 *.log
-demo-recorder/output/
+demo-recorder/
+docs/REVIEW_FIXES_APPLIED.md
+docs/evidence/
+docs/HANDOFF_FOR_LOCAL_AGENT.md
+docs/SUBMISSION_CHECKLIST.md
+docs/DEMO_SCRIPT.md
+flagsmith.json

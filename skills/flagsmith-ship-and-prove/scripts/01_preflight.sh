@@ -30,7 +30,7 @@ COUNT="$(echo "$WAREHOUSES" | jq 'length')"
 if [[ "$COUNT" -eq 0 ]]; then
   echo "No warehouse connected for this environment. Experiments cannot run yet." >&2
   echo "Connect one from the dashboard (Flagsmith Cloud) or see the self-hosted" >&2
-  echo "Flagsmith-database setup in ../../../docs/HANDOFF_FOR_LOCAL_AGENT.md." >&2
+  echo "Flagsmith-database setup in the repo-root README." >&2
   exit 1
 fi
 

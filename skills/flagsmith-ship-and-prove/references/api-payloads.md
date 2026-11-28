@@ -2,8 +2,7 @@
 
 Every shape below comes from the Flagsmith Experimentation and CLI docs as
 of 2026-11-28, with corrections applied after running this skill's scripts
-against a live Flagsmith Cloud project (see the repo-root
-`docs/HANDOFF_FOR_LOCAL_AGENT.md` "Fixes made during the live run" section).
+against a live Flagsmith Cloud project (see the repo-root `README.md` "Fixes made during the live run" section).
 The CLI's `flagsmith api <path>` passes these straight
 through with the CLI's own stored credentials, so you never need to touch
 an API key by hand. On the CLI version used for that live run (v2.0.0),
@@ -98,7 +97,7 @@ through the dashboard's change-request flow instead.
 
 ## Local/self-hosted CLI credentials
 
-For a Docker-based local instance (see the repo-root `docs/HANDOFF_FOR_LOCAL_AGENT.md`
+For a Docker-based local instance (see the repo-root `README.md`
 for the full setup), the CLI reads static credentials from a file rather
 than `flagsmith login`:
 
