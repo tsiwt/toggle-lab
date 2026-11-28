@@ -14,16 +14,17 @@ if [[ -z "$ENVIRONMENT_KEY" || -z "$EXPERIMENT_ID" ]]; then
 fi
 
 echo "Refreshing results (ignored if refreshed in the last 5 minutes)..."
-flagsmith api "environments/${ENVIRONMENT_KEY}/experiments/${EXPERIMENT_ID}/results/refresh/" --method POST --json >/dev/null || true
+flagsmith api "api/v1/environments/${ENVIRONMENT_KEY}/experiments/${EXPERIMENT_ID}/results/refresh/" --method POST --json >/dev/null || true
 
-RESULTS="$(flagsmith api "environments/${ENVIRONMENT_KEY}/experiments/${EXPERIMENT_ID}/results/" --json)"
+RESULTS="$(flagsmith api "api/v1/environments/${ENVIRONMENT_KEY}/experiments/${EXPERIMENT_ID}/results/" --json)"
 
 echo "$RESULTS" | jq -r '
-  "Exposures so far:",
-  (.variants[]? | "  \(.key // "control"): \(.exposures // 0) exposures, \(.conversions // 0) conversions"),
-  "",
-  "Win probabilities:",
-  (.variants[]? | "  \(.key // "control"): \((.win_probability // 0) * 100 | round)%")
+  .results.payload.metrics[0] as $m
+  | "Exposures / conversions:",
+    ($m.variants | to_entries[] | "  \(.key): \(.value.n) exposures, \(.value.sum) conversions"),
+    "",
+    "Chance to win (vs control):",
+    ($m.inference | to_entries[] | "  \(.key): \((.value.chance_to_win * 10000 | round) / 100)% chance to win; lift \((.value.lift * 10000 | round) / 100)%")
 ' 2>/dev/null || {
   echo "Could not parse the expected result shape — printing raw results instead:"
   echo "$RESULTS" | jq .

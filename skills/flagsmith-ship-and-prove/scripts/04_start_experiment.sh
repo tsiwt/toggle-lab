@@ -22,9 +22,9 @@ if [[ "$AUTO_YES" != "--yes" ]]; then
   fi
 fi
 
-flagsmith api "environments/${ENVIRONMENT_KEY}/experiments/${EXPERIMENT_ID}/start/" --method POST --json >/dev/null
+flagsmith api "api/v1/environments/${ENVIRONMENT_KEY}/experiments/${EXPERIMENT_ID}/start/" --method POST --json >/dev/null
 
-STATUS="$(flagsmith api "environments/${ENVIRONMENT_KEY}/experiments/${EXPERIMENT_ID}/" --json --jq '.status')"
+STATUS="$(flagsmith api "api/v1/environments/${ENVIRONMENT_KEY}/experiments/${EXPERIMENT_ID}/" --json --jq '.status')"
 echo "Experiment $EXPERIMENT_ID status: $STATUS"
 if [[ "$STATUS" != '"running"' && "$STATUS" != "running" ]]; then
   echo "Warning: expected status 'running', got $STATUS. Check the dashboard." >&2

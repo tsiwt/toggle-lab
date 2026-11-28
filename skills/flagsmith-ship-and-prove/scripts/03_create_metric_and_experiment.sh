@@ -26,7 +26,7 @@ FEATURE_ID="$(echo "$FEATURE_JSON" | jq '.id')"
 echo "Creating metric '$METRIC_NAME' (event: $EVENT_NAME)..."
 METRIC_PAYLOAD="$(jq -n --arg name "$METRIC_NAME" --arg event "$EVENT_NAME" \
   '{name: $name, aggregation: "occurrence", direction: "up", definition: {version: 1, event: $event}}')"
-METRIC_RESPONSE="$(echo "$METRIC_PAYLOAD" | flagsmith api "environments/${ENVIRONMENT_KEY}/experiment-metrics/" --input - --json)"
+METRIC_RESPONSE="$(echo "$METRIC_PAYLOAD" | flagsmith api "api/v1/environments/${ENVIRONMENT_KEY}/experiment-metrics/" --input - --json)"
 METRIC_ID="$(echo "$METRIC_RESPONSE" | jq '.id')"
 echo "metric_id=$METRIC_ID"
 
@@ -39,7 +39,7 @@ for spec in "$@"; do
     echo "Variant spec must be key:percentage, got '$spec'" >&2
     exit 2
   fi
-  VARIANT_ID="$(echo "$FEATURE_JSON" | jq --arg key "$KEY" '.multivariate_options[] | select(.key == $key) | .id')"
+  VARIANT_ID="$(echo "$FEATURE_JSON" | jq --arg key "$KEY" '.variants[] | select(.key == $key) | .id')"
   if [[ -z "$VARIANT_ID" ]]; then
     echo "No variant with key '$KEY' found on flag '$FLAG_NAME'. Run 02_create_flag.sh first." >&2
     exit 1
@@ -75,7 +75,7 @@ EXPERIMENT_PAYLOAD="$(jq -n \
     }
   }')"
 
-EXPERIMENT_RESPONSE="$(echo "$EXPERIMENT_PAYLOAD" | flagsmith api "environments/${ENVIRONMENT_KEY}/experiments/" --input - --json)"
+EXPERIMENT_RESPONSE="$(echo "$EXPERIMENT_PAYLOAD" | flagsmith api "api/v1/environments/${ENVIRONMENT_KEY}/experiments/" --input - --json)"
 EXPERIMENT_ID="$(echo "$EXPERIMENT_RESPONSE" | jq '.id')"
 
 echo

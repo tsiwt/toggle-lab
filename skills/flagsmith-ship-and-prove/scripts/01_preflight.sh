@@ -25,7 +25,7 @@ echo "Checking auth / project access..."
 flagsmith project list --json >/dev/null
 
 echo "Checking that environment '$ENVIRONMENT_KEY' has a connected warehouse..."
-WAREHOUSES="$(flagsmith api "environments/${ENVIRONMENT_KEY}/warehouse-connections/" --json)"
+WAREHOUSES="$(flagsmith api "api/v1/environments/${ENVIRONMENT_KEY}/warehouse-connections/" --json)"
 COUNT="$(echo "$WAREHOUSES" | jq 'length')"
 if [[ "$COUNT" -eq 0 ]]; then
   echo "No warehouse connected for this environment. Experiments cannot run yet." >&2

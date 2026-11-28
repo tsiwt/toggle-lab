@@ -33,4 +33,4 @@ done
 echo
 echo "Flag + variants created. Current state:"
 flagsmith feature get "$FLAG_NAME" --json \
-  --jq '{id: .id, value: .value, variants: [.multivariate_options[] | {key, id, value}]}'
+  --jq '{id: .id, value: .value, variants: [.variants[] | {key, id, value}]}'
