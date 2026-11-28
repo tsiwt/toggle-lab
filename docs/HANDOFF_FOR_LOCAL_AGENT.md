@@ -1,10 +1,10 @@
 # Handoff to whoever finishes this submission (human or coding agent)
 
-This project was drafted by an AI assistant (AWS Quick) with **no access to
-a live Flagsmith account, no Docker, no browser, and no microphone/camera**.
-Everything that needed those has been left for you, with the exact steps
-below. Read `README.md` first for what this project is; this file is the
-checklist to actually finish and submit it.
+This project was drafted by an AI assistant (AWS Quick) and then **completed
+and verified end-to-end on a live Flagsmith Cloud project** by a second
+agent. The earlier draft had no access to a live Flagsmith account, a
+browser, or a screen recorder; those gaps have since been closed except the
+last three admin steps (section 0 below).
 
 **Deadline: the hackathon ends Nov 29 2026, 22:30 in Asia/Shanghai time
 (the same as the time zone this was written in) — check the live countdown
@@ -13,26 +13,46 @@ the schedule changed.** Budget your time backwards from that.
 
 ## 0. What's already done, and what definitely still needs you
 
-Done and verified (see each folder's README for what "verified" means —
-mostly: pure logic unit-tested with no network):
-- `app/` — the SignupLab Express app, with passing `node:test` logic tests.
-- `agent/` — the Python experiment-setup/rollout CLI, with passing pytest
-  payload-builder tests.
-- `traffic-simulator/` — the simulated-visitor script.
-- `skills/flagsmith-ship-and-prove/` — the Track 04 Agent Skill and its
-  scripts.
-- All the docs you're reading now.
+Done and verified **live on Flagsmith Cloud** (Development environment):
+- `app/` — the SignupLab Express app; ran against the live project and
+  served a real 50/50 split of `short_form` / `long_form`, recording
+  exposures and `signup_completed` conversions.
+- `agent/` — created the multivariate flag, the `Signup completed` metric
+  and experiment **1641**, then started it (`status: running`).
+- `traffic-simulator/` — drove 400 simulated visitors: 201 control / 199
+  `long_form` exposures, 49 / 25 conversions.
+- `skills/flagsmith-ship-and-prove/` — `01_preflight`, `02_create_flag`,
+  `03_create_metric_and_experiment`, `05_check_results` all exercised
+  against the live project (on CLI v2.0.0, after fixing the CLI-v2 path and
+  field-name bugs listed below).
+- All unit tests: `app` 10/10, `agent` 13/13, skill scripts `bash -n` clean.
+- Results read back from Flagsmith: `long_form` ≈0% chance to win (lift
+  −48.5%), so `short_form` wins.
 
-Not done, because they need things this assistant doesn't have:
-1. A real Flagsmith project/environment.
-2. Running `npm install` and actually starting the Node app.
-3. Running the skill's scripts or the Python agent against a live Flagsmith
-   project (their *logic* is tested; their *network calls* are not).
-4. Generating real/simulated traffic against the running app.
-5. Recording the demo video.
-6. Filling in README placeholders (team name, GitHub URL, final numbers)
-   and pushing to a public GitHub repo.
-7. Submitting on wemakedevs.org before the deadline.
+Still on you (needs a person/account this environment can't provide):
+1. Recording the demo video — see `docs/DEMO_SCRIPT.md`.
+2. Filling in README placeholders (team name, GitHub URL, video link) and
+   pushing to a **public** GitHub repo.
+3. Submitting on wemakedevs.org before the deadline.
+
+Optional: rolling out the winning variant. The flag is **locked** while
+experiment 1641 is still running, so `06_rollout_winner.sh` / the agent's
+`rollout` can only run after the experiment is ended/completed in the
+dashboard. The rollout code path is written and its `__future__` endpoint is
+confirmed reachable, but it was not executed (the experiment is intentionally
+left running so the results are visible in the dashboard for the demo).
+
+### Fixes made during the live run (already committed)
+
+- CLI v2 requires the `api/v1/` prefix in `flagsmith api` paths; the skill
+  scripts originally omitted it (404s) — fixed.
+- `flagsmith feature get --json` exposes variants under `variants`, not
+  `multivariate_options`; the agent and `02_create_flag.sh` assumed the old
+  name — fixed.
+- The Python agent's `subprocess` needed `encoding="utf-8"` to run on
+  Windows (Chinese locale GBK decode crash) — fixed.
+- The app's Node SDK needs the **server-side** environment key (`ser.xxx`),
+  not the client-side key; `.env.example` corrected.
 
 ## 1. Get a Flagsmith project (10–15 minutes)
 

@@ -2,12 +2,27 @@
 
 Built for **Toggle Wars: The Flagsmith Experimentation Hackathon** (WeMakeDevs, Nov 26–29 2026).
 
-> **Status: drafted by an AI pair-programmer, not yet run against a live Flagsmith instance.**
-> Everything in this repo — the app, the agent, the Agent Skill, and the unit tests that don't need
-> a network — has been written and, where possible, executed and verified. The parts that need a
-> running Flagsmith instance, a browser, or a screen recorder have **not** been run yet. See
-> [`docs/HANDOFF_FOR_LOCAL_AGENT.md`](docs/HANDOFF_FOR_LOCAL_AGENT.md) for the exact remaining steps —
-> that file is written for whoever (human or coding agent) finishes this submission.
+> **Status: end-to-end against a live Flagsmith Cloud project (Development environment).**
+> The Python agent created the flag, metric and experiment on Flagsmith Cloud; the experiment is
+> **running**; the app served real exposures and conversion events; and the results below are from
+> the real run. What is **not** done yet is purely admin: recording the demo video, pushing to a
+> public GitHub repo, and submitting. See [`docs/HANDOFF_FOR_LOCAL_AGENT.md`](docs/HANDOFF_FOR_LOCAL_AGENT.md)
+> for those remaining steps.
+
+## Live run results (Development environment)
+
+Hypothesis: a 3-field signup form converts more visitors than the 6-field form. 400 simulated
+visitors hit the running app; each got a real exposure from the running experiment and some
+converted via `POST /api/signup` → `signup_completed`.
+
+| Variant | Exposures | Conversions | Rate |
+|---|---|---|---|
+| `short_form` (control, 3 fields) | 201 | 49 | 24.4% |
+| `long_form` (6 fields) | 199 | 25 | 12.6% |
+
+Bayesian result from Flagsmith: `long_form` has a **≈0% chance to win** (lift −48.5%,
+95% CI [−71.2%, −25.7%]), so the control `short_form` is the clear winner — consistent with
+the hypothesis that a shorter form converts better. (Simulated traffic, as the rules allow.)
 
 ## Tracks entered
 
@@ -56,7 +71,7 @@ toggle-lab/
 └── docs/                       Demo script, handoff notes, submission checklist
 ```
 
-## Quick start (once Flagsmith credentials exist)
+## Quick start
 
 ```bash
 # 1. App
@@ -83,11 +98,11 @@ skill or the agent against it, and recording the demo video) are in
 
 | Piece | Written | Logic unit-tested (no network) | Run against a real Flagsmith instance |
 |---|---|---|---|
-| SignupLab app (forms, session, routing) | ✅ | ✅ (`app/test/`) | ⬜ needs `npm install` + an environment key |
-| Traffic simulator | ✅ | partial (sampling logic) | ⬜ needs the app running |
-| Python agent (`agent/`) | ✅ | ✅ (`agent/tests/`) — payload builders only | ⬜ needs a Management API key |
-| Agent Skill (`skills/`) | ✅ | syntax-checked (`bash -n`) | ⬜ needs the Flagsmith CLI + a live project |
-| Demo video | 📝 script only, see `docs/DEMO_SCRIPT.md` | — | ⬜ not recorded |
+| SignupLab app (forms, session, routing) | ✅ | ✅ 10/10 (`app/test/`) | ✅ served 50/50 live variants; recorded exposures + conversions |
+| Traffic simulator | ✅ | partial (sampling logic) | ✅ 400 users → 201/199 exposures, 74 conversions |
+| Python agent (`agent/`) | ✅ | ✅ 13/13 (`agent/tests/`) | ✅ created flag + metric + experiment 1641 and started it |
+| Agent Skill (`skills/`) | ✅ | syntax-checked (`bash -n`) | ✅ preflight/create-flag/create-experiment/check-results verified live |
+| Demo video | 📝 script only, see `docs/DEMO_SCRIPT.md` | — | ⬜ not recorded (last remaining step) |
 
 ## License
 

@@ -32,9 +32,11 @@ missed.
 - [x] A clear hypothesis: 3-field vs 6-field signup form.
 - [x] Versions behind a flag: `signup_form_variant`.
 - [x] A metric from a real event: `signup_completed`, fired by the app.
-- [ ] Results you can explain: fill in the actual win-probability numbers
-      from your run before submitting — don't quote this doc's example
-      numbers, they're illustrative only.
+- [x] Results you can explain: from the live run, control `short_form`
+      got 201 exposures / 49 conversions (24.4%) vs `long_form` 199 / 25
+      (12.6%). Flagsmith's Bayesian result: `long_form` ≈0% chance to win
+      (lift −48.5%, 95% CI [−71.2%, −25.7%]) → `short_form` wins. Replace
+      these with your own final numbers if you re-run.
 
 **Track 02 — AI Agents and Feature Flags**
 - [x] Uses the Flagsmith API (directly, via `agent/flagsmith_experiment_agent.py`).
@@ -56,5 +58,9 @@ missed.
 - [x] Safety around production changes: explicit confirmation gates
       before starting an experiment and before rolling out a winner, plus
       a printed rollback command.
+- [x] Verified live on CLI v2.0.0: preflight, create-flag,
+      create-metric-and-experiment and check-results all run against a real
+      Flagsmith Cloud project (see HANDOFF_FOR_LOCAL_AGENT.md for the CLI-v2
+      fixes this required).
 - [ ] Record the actual token/byte count from a real run (see the same
       token-budget.md) and put it in the submission.
