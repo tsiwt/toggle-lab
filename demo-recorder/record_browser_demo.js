@@ -131,10 +131,14 @@ async function main() {
   const baseUrl = getArg('base-url', 'http://localhost:3000');
   const dashboardUrl = getArg('dashboard-url', '');
   const maxAttempts = Number(getArg('max-attempts', '30'));
+  const channel = getArg('channel', process.env.PLAYWRIGHT_CHANNEL || '');
   const hostname = new URL(baseUrl).hostname;
 
   fs.mkdirSync(OUTPUT_DIR, { recursive: true });
-  const browser = await chromium.launch();
+  // `channel` lets the recorder reuse an already-installed Chrome/Edge
+  // (e.g. --channel chrome) when `playwright install chromium` can't fetch
+  // the bundled build, which is common behind a restrictive network.
+  const browser = await chromium.launch(channel ? { channel } : {});
   const clips = [];
 
   try {

@@ -9,3 +9,4 @@ __pycache__/
 flagsmith.env
 .DS_Store
 *.log
+demo-recorder/output/
