@@ -394,7 +394,7 @@ def build_arg_parser():
     p_status.add_argument("--experiment-id", required=True)
     p_status.set_defaults(func=cmd_status)
 
-    p_rollout = sub.add_parser("rollout", help="Ship the winning variant to 100% of the environment.")
+    p_rollout = sub.add_parser("rollout", help="Ship the winning variant to 100%% of the environment.")
     p_rollout.add_argument("--environment-key", required=True)
     p_rollout.add_argument("--feature-id", required=True)
     p_rollout.add_argument("--winning-value", required=True)
