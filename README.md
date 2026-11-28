@@ -2,6 +2,9 @@
 
 Built for **Toggle Wars: The Flagsmith Experimentation Hackathon** (WeMakeDevs, Nov 26–29 2026).
 
+**Demo video:** https://youtu.be/XcXvo8R0K2o
+**Repository:** https://github.com/tsiwt/toggle-lab
+
 ## Results
 
 Hypothesis: a 3-field signup form converts more visitors than the 6-field form. 400 simulated
